@@ -32,28 +32,28 @@ const modelData = [
 
 const sections = [
   {
-    label: "01 — Hybrid Super SUV",
+    label: "01 — ELECTRIC HYBRID",
     title: "Lamborghini\nUrus SE",
-    desc: "The pinnacle of high-performance utility. 800 CV of lightning-fast acceleration and uncompromising power.",
-    tags: ["High Velocity", "800 CV", "Turbocharged"],
-    color: "#050505",
-    accent: "#E31B23"
+    desc: "The pinnacle of high-performance utility. 800 CV of lightning-fast acceleration and uncompromising AIO power.",
+    tags: ["Hybrid Tech", "800 CV", "Turbocharged"],
+    color: "#020202",
+    accent: "#FF0000"
   },
   {
-    label: "02 — M Performance",
+    label: "02 — M DYNAMICS",
     title: "BMW\nM4 Competition",
-    desc: "Precision engineering meets aggressive design. A straight-six masterpiece that delivers raw power and surgical handling.",
+    desc: "Precision engineering meets aggressive design. Curated by AIO for surgical handling on South Florida streets.",
     tags: ["M-Powered", "503 HP", "Isle of Man Green"],
-    color: "#050505",
-    accent: "#E31B23"
+    color: "#020202",
+    accent: "#FF0000"
   },
   {
-    label: "03 — Track Focused",
+    label: "03 — AERODYNAMICS",
     title: "McLaren\n570S Coupe",
-    desc: "A pure driver's car. Lightweight carbon construction and a mid-mounted V8 designed for the ultimate adrenaline rush.",
+    desc: "A pure driver's car. Lightweight carbon construction designed by McLaren, selected by AIO for ultimate thrills.",
     tags: ["Carbon Tube", "V8 Bi-Turbo", "Monocell II"],
-    color: "#050505",
-    accent: "#E31B23"
+    color: "#020202",
+    accent: "#FF0000"
   }
 ];
 
