@@ -45,24 +45,24 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-start mb-20">
-          <div>
-            <div className="text-accent text-[10px] uppercase tracking-[0.5em] font-extrabold mb-4 text-electric">AIO Lifestyle Premium Assets</div>
-            <h2 className="text-5xl md:text-7xl font-bold uppercase tracking-tighter leading-none">
+        <div className="flex justify-between items-start mb-12 md:mb-20">
+          <div className="max-w-[80%] md:max-w-none">
+            <div className="text-accent text-[8px] md:text-[10px] uppercase tracking-[0.3em] md:tracking-[0.5em] font-extrabold mb-4 text-electric">AIO Lifestyle Premium Assets</div>
+            <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold uppercase tracking-tighter leading-tight md:leading-none">
               All-In-One <br/> <span className="text-white/20 text-outline">Excellence</span> on Demand.
             </h2>
           </div>
           <button 
             onClick={onClose}
-            className="p-4 border border-white/10 rounded-full hover:bg-red-600/10 hover:border-red-600/40 transition-electric pointer-events-auto"
+            className="p-3 md:p-4 border border-white/10 rounded-full hover:bg-red-600/10 hover:border-red-600/40 transition-electric pointer-events-auto shrink-0"
           >
-            <X size={24} />
+            <X size={20} className="md:w-6 md:h-6" />
           </button>
         </div>
 
         {/* Filters and Search */}
-        <div className="flex flex-col lg:flex-row gap-8 justify-between items-center mb-16 border-b border-white/5 pb-10">
-          <div className="flex flex-wrap gap-4">
+        <div className="flex flex-col lg:flex-row gap-8 justify-between items-center mb-12 md:mb-16 border-b border-white/5 pb-10">
+          <div className="flex flex-wrap justify-center md:justify-start gap-3 md:gap-4">
             {categories.map(cat => (
               <button
                 key={cat}
@@ -89,7 +89,7 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 px-2 md:px-0">
           <AnimatePresence mode="popLayout">
             {filteredAssets.map((asset) => (
               <motion.div
@@ -102,7 +102,7 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
                 className="group relative bg-[#08080a] border border-white/5 hover:border-red-600/20 transition-all overflow-hidden"
               >
                 {/* Image */}
-                <div className="aspect-square overflow-hidden relative">
+                <div className="aspect-[4/3] sm:aspect-square overflow-hidden relative">
                   <img 
                     src={asset.image} 
                     alt={asset.name} 
@@ -115,12 +115,12 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
                 </div>
 
                 {/* Info */}
-                <div className="p-8">
-                  <div className="text-[9px] uppercase tracking-widest text-white/30 mb-2">{asset.category}</div>
-                  <h3 className="text-xl font-bold uppercase tracking-tighter mb-6 group-hover:text-red-500 transition-colors">{asset.name}</h3>
-                  <div className="border-t border-white/5 pt-6">
-                    <div className="text-[9px] uppercase text-white/20 tracking-widest mb-1">Specifications</div>
-                    <div className="text-sm font-bold tracking-tighter">{asset.specs}</div>
+                <div className="p-6 md:p-8">
+                  <div className="text-[8px] md:text-[9px] uppercase tracking-widest text-white/30 mb-2">{asset.category}</div>
+                  <h3 className="text-lg md:text-xl font-bold uppercase tracking-tighter mb-4 md:mb-6 group-hover:text-red-500 transition-colors">{asset.name}</h3>
+                  <div className="border-t border-white/5 pt-4 md:pt-6">
+                    <div className="text-[8px] md:text-[9px] uppercase text-white/20 tracking-widest mb-1">Specifications</div>
+                    <div className="text-xs md:text-sm font-bold tracking-tighter">{asset.specs}</div>
                   </div>
                 </div>
 

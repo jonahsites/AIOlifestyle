@@ -264,13 +264,10 @@ const Showcase: React.FC = () => {
       const vhUnits = 2 * Math.tan(fovRad / 2) * camera.position.z;
       const vwUnits = vhUnits * aspect;
 
-      // Target Frame Percentages from User Annotation
-      const targetFrame = {
-        left: 0.247,
-        top: 0.273,
-        width: 0.562,
-        height: 0.532
-      };
+      const isMobile = window.innerWidth < 768;
+      const targetFrame = isMobile 
+        ? { left: 0.1, top: 0.3, width: 0.8, height: 0.4 } 
+        : { left: 0.247, top: 0.273, width: 0.562, height: 0.532 };
 
       // Target 3D Space Coordinates (Relative to screen center)
       const targetCenterX = (targetFrame.left + targetFrame.width / 2 - 0.5) * vwUnits;
@@ -519,25 +516,25 @@ const Showcase: React.FC = () => {
       {sections.map((section, i) => (
         <section
           key={i}
-          className={`relative w-full h-screen flex items-center p-10 md:p-24 transition-colors duration-1000 ${i % 2 === 0 ? 'justify-start' : 'justify-end'}`}
+          className={`relative w-full h-screen flex items-center p-6 md:p-24 transition-colors duration-1000 ${i % 2 === 0 ? 'justify-center md:justify-start' : 'justify-center md:justify-end'}`}
           style={{ backgroundColor: `${section.color}0D` }}
         >
           {/* Decorative background character */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none overflow-hidden w-full h-full flex items-center justify-center opacity-[0.03]">
-            <span className="text-[60vh] font-serif font-black tracking-tighter uppercase" style={{ color: section.accent }}>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none overflow-hidden w-full h-full flex items-center justify-center opacity-[0.02] md:opacity-[0.03]">
+            <span className="text-[40vh] md:text-[60vh] font-serif font-black tracking-tighter uppercase" style={{ color: section.accent }}>
               {section.title.charAt(0)}
             </span>
           </div>
 
-          <div className={`max-w-xl pointer-events-auto ${i % 2 === 0 ? 'text-left' : 'text-right'}`}>
+          <div className={`max-w-xl pointer-events-auto ${i % 2 === 0 ? 'text-center md:text-left' : 'text-center md:text-right'}`}>
             <div 
-              className="text-[10px] font-bold uppercase tracking-[0.6em] mb-6 transition-colors duration-500"
+              className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.4em] md:tracking-[0.6em] mb-4 md:mb-6 transition-colors duration-500"
               style={{ color: section.accent }}
             >
               {section.label}
             </div>
             
-            <h2 className="text-5xl md:text-8xl font-serif font-bold mb-8 leading-[0.85] tracking-tighter whitespace-pre-line uppercase">
+            <h2 className="text-4xl sm:text-5xl md:text-8xl font-serif font-bold mb-6 md:mb-8 leading-[0.9] md:leading-[0.85] tracking-tighter whitespace-pre-line uppercase">
               {section.title.split('\n').map((line, idx) => (
                 <span key={idx} className="block last:text-white/40">
                   {line}
@@ -545,16 +542,16 @@ const Showcase: React.FC = () => {
               ))}
             </h2>
 
-            <div className={`flex flex-col gap-8 ${i % 2 === 0 ? 'items-start' : 'items-end'}`}>
-              <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-sm font-light">
+            <div className={`flex flex-col gap-6 md:gap-8 ${i % 2 === 0 ? 'items-center md:items-start' : 'items-center md:items-end'}`}>
+              <p className="text-white/70 text-sm md:text-lg leading-relaxed max-w-sm font-light">
                 {section.desc}
               </p>
               
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap justify-center md:justify-start gap-2 md:gap-3">
                 {section.tags.map((tag, j) => (
                   <span 
                     key={j} 
-                    className="px-4 py-1.5 border border-white/10 rounded-full text-[9px] uppercase tracking-[0.2em] font-medium transition-all hover:bg-white/5"
+                    className="px-3 md:px-4 py-1.5 border border-white/10 rounded-full text-[8px] md:text-[9px] uppercase tracking-[0.2em] font-medium transition-all hover:bg-white/5"
                     style={{ borderColor: j === 0 ? `${section.accent}44` : undefined, color: j === 0 ? section.accent : undefined }}
                   >
                     {tag}
@@ -565,7 +562,7 @@ const Showcase: React.FC = () => {
 
             {/* Subtle highlight line */}
             <div 
-              className={`mt-12 h-[1px] w-24 transition-all duration-1000 ${i % 2 === 0 ? 'origin-left' : 'origin-right'}`}
+              className={`mt-10 md:mt-12 h-[1px] w-16 md:w-24 mx-auto md:mx-0 transition-all duration-1000 ${i % 2 === 0 ? 'origin-left' : 'origin-right'}`}
               style={{ backgroundColor: section.accent }}
             />
           </div>
